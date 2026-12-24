@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>07 · Test result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Noto+Sans+Georgian:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+/* DN: in Georgian, values filled in from code are set in Noto Sans Georgian first */
+html[data-dn-lang="KA"] :not([style*="Space Grotesk"]) > .sc-interp { font-family: 'Noto Sans Georgian', 'Manrope', sans-serif }
+html[data-dn-lang="KA"] input, html[data-dn-lang="KA"] textarea { font-family: 'Noto Sans Georgian', 'Manrope', sans-serif !important }
+.r-scroll::-webkit-scrollbar{display:none}
+
+/* DN card motion */
+@keyframes inUp { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+.in-up { animation: inUp .55s cubic-bezier(.2,.8,.2,1) backwards }
+.hb-card { transition: transform .18s ease-out, filter .18s ease-out, box-shadow .18s ease-out }
+.hb-card:hover { transform: translateY(-3px) }
+.hb-card:active { transform: scale(.97) }
+@media (prefers-reduced-motion: reduce) { .in-up { animation: none } .hb-card, .hb-card:hover, .hb-card:active { transition: none; transform: none } }
+</style>
+<style>@keyframes dnDissolve{from{opacity:0}to{opacity:1}}.dn-page{animation:dnDissolve .34s cubic-bezier(.25,.1,.25,1)}@media (prefers-reduced-motion: reduce){.dn-page{animation:none}}</style>
+</helmet>
+<div class="dn-page" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F6F7FD; font-family: 'Manrope', 'Noto Sans Georgian', system-ui, sans-serif; color: #0A0E2E">
+
+  <a href="QuickTest.dc.html" aria-label="{{tx.k0}}" style="position: absolute; left: 20px; top: 54px; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 1px solid #E2E6F6; display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0E2E" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+  </a>
+  <h1 style="position: absolute; left: 76px; top: 58px; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.8px; line-height: 36px"><sc-if value="{{L.en}}" hint-placeholder-val="{{ true }}">Test result</sc-if><sc-if value="{{L.ka}}" hint-placeholder-val="{{ false }}"><span data-dn-ka style="font-family: 'Noto Sans Georgian', 'Manrope', sans-serif">შედეგი</span></sc-if><sc-if value="{{L.ru}}" hint-placeholder-val="{{ false }}">Результат</sc-if></h1>
+  <span style="position: absolute; right: 20px; top: 54px; height: 44px; padding: 0 16px; box-sizing: border-box; border-radius: 22px; background: #FFFFFF; border: 1px solid #E2E6F6; font-family: 'Space Grotesk', 'Noto Sans Georgian', sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#566086" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
+    {{time}}
+  </span>
+
+  <section aria-label="{{tx.k1}}" style="position: absolute; left: 20px; top: 114px; width: 350px; height: 196px; box-sizing: border-box; border-radius: 28px; background: {{heroBg}}; color: #FFFFFF; overflow: hidden; box-shadow: 0 18px 40px rgba(14,28,145,0.22)">
+    <svg width="350" height="194" viewBox="0 0 350 194" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+      <path d="M-20 170 C 70 170, 110 110, 190 116 S 300 90, 370 30" stroke="rgba(255,255,255,0.06)" stroke-width="48" stroke-linecap="round"></path>
+      <path d="M-20 170 C 70 170, 110 110, 190 116 S 300 90, 370 30" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="8 10" stroke-linecap="round"></path>
+    </svg>
+    <svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="{{tx.k2}}" style="position: absolute; left: 20px; top: 20px">
+      <circle cx="52" cy="52" r="44" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)" stroke-width="10"></circle>
+      <circle cx="52" cy="52" r="44" fill="none" stroke="{{ringFg}}" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ringDash}}" transform="rotate(-90 52 52)"></circle>
+    </svg>
+    <span aria-hidden="true" style="position: absolute; left: 20px; top: 20px; width: 104px; height: 104px; box-sizing: border-box; padding-top: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: 'Space Grotesk', 'Noto Sans Georgian', sans-serif; font-weight: 700; line-height: 1">
+      <span style="font-size: 30px; letter-spacing: -0.5px">{{okN}}</span>
+      <span style="font-size: 12px; color: rgba(255,255,255,0.65)"><sc-if value="{{L.en}}" hint-placeholder-val="{{ true }}">of 30</sc-if><sc-if value="{{L.ka}}" hint-placeholder-val="{{ false }}"><span data-dn-ka style="font-family: 'Noto Sans Georgian', 'Manrope', sans-serif">/ 30</span></sc-if><sc-if value="{{L.ru}}" hint-placeholder-val="{{ false }}">из 30</sc-if></span>
+    </span>
+    <span style="position: absolute; left: 136px; right: 20px; top: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+      <span style="height: 28px; padding: 0 12px 0 8px; box-sizing: border-box; border-radius: 14px; background: {{chipBg}}; color: {{chipFg}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{chipIcon}}"></path></svg>
+        {{chipLabel}}
+      </span>
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.15">{{title}}</span>
+      <span style="font-size: 13px; font-weight: 700; line-height: 1.35; color: rgba(255,255,255,0.75)">{{sub}}</span>
+    </span>
+    <span style="position: absolute; left: 20px; right: 20px; top: 148px; display: flex; flex-direction: column; gap: 8px">
+      <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 800">
+        <span style="white-space: nowrap; flex-shrink: 0">{{streakLabel}}</span>
+        <span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(255,255,255,0.65); font-weight: 700">{{streakHint}}</span>
+      </span>
+      <span aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{pips}}" as="p" hint-placeholder-count="5"><span style="height: 6px; border-radius: 3px; background: {{p.bg}}"></span></sc-for>
+      </span>
+    </span>
+  </section>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 334px; height: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <h2 style="margin: 0; white-space: nowrap; font-size: 17px; font-weight: 800; letter-spacing: -0.4px"><sc-if value="{{L.en}}" hint-placeholder-val="{{ true }}">Mistakes to review</sc-if><sc-if value="{{L.ka}}" hint-placeholder-val="{{ false }}"><span data-dn-ka style="font-family: 'Noto Sans Georgian', 'Manrope', sans-serif">გადასახედი შეცდომები</span></sc-if><sc-if value="{{L.ru}}" hint-placeholder-val="{{ false }}">Ошибки для разбора</sc-if></h2>
+    <span style="font-size: 12px; font-weight: 700; color: #566086; white-space: nowrap"><sc-if value="{{L.en}}" hint-placeholder-val="{{ true }}">tap to see why</sc-if><sc-if value="{{L.ka}}" hint-placeholder-val="{{ false }}"><span data-dn-ka style="font-family: 'Noto Sans Georgian', 'Manrope', sans-serif">შეეხე ახსნისთვის</span></sc-if><sc-if value="{{L.ru}}" hint-placeholder-val="{{ false }}">нажмите для пояснения</sc-if></span>
+  </div>
+
+  <div class="r-scroll" style="position: absolute; left: 20px; top: 366px; width: 350px; height: 378px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{mistakes}}" as="m" hint-placeholder-count="2">
+      <a class="hb-card" href="Ticket.dc.html" aria-label="{{m.aria}}" style="flex-shrink: 0; min-height: 72px; box-sizing: border-box; border-radius: 20px; background: #FFFFFF; border: 1px solid #E8EBF7; text-decoration: none; color: #0A0E2E; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 8px">
+        <span style="width: 40px; height: 40px; border-radius: 14px; background: #E3293B; color: #FFFFFF; font-family: 'Space Grotesk', 'Noto Sans Georgian', sans-serif; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{m.num}}</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 14px; font-weight: 800; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{m.q}}</span>
+          <span style="font-size: 12px; font-weight: 700; color: #566086"><sc-if value="{{L.en}}" hint-placeholder-val="{{ true }}">You:</sc-if><sc-if value="{{L.ka}}" hint-placeholder-val="{{ false }}"><span data-dn-ka style="font-family: 'Noto Sans Georgian', 'Manrope', sans-serif">შენ:</span></sc-if><sc-if value="{{L.ru}}" hint-placeholder-val="{{ false }}">Вы:</sc-if> <b style="color: #D92D3A">{{m.yours}}</b> <sc-if value="{{L.en}}" hint-placeholder-val="{{ true }}">· Correct:</sc-if><sc-if value="{{L.ka}}" hint-placeholder-val="{{ false }}"><span data-dn-ka style="font-family: 'Noto Sans Georgian', 'Manrope', sans-serif">· correct:</span></sc-if><sc-if value="{{L.ru}}" hint-placeholder-val="{{ false }}">· Верно:</sc-if> <b style="color: #0B8457">{{m.right}}</b></span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A93B8" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+  </div>
+  <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 722px; height: 22px; background: linear-gradient(180deg, rgba(246,247,253,0), #F6F7FD)"></span>
+
+  <a href="QuickTest.dc.html" aria-label="{{tx.k3}}" style="position: absolute; left: 20px; bottom: 24px; width: 60px; height: 60px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 1px solid #E2E6F6; display: flex; align-items: center; justify-content: center">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0E2E" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+  </a>
+  <a href="QuickTestRun.dc.html" style="position: absolute; left: 88px; right: 20px; bottom: 24px; height: 60px; box-sizing: border-box; border-radius: 30px; background: #FFB200; color: #0A0E2E; text-decoration: none; box-shadow: 0 14px 30px -12px rgba(176,122,0,0.6); font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px 0 24px">
+    {{againLabel}}
+    <span style="width: 44px; height: 44px; border-radius: 50%; background: #0A0E2E; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB200" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700"></path><path d="M3 4v5h5"></path></svg>
+    </span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"result":{"editor":"enum","options":["passed","failed"],"default":"passed"},"$preview":{"width":390,"height":844}}'>
+// ---- DriveNet i18n (prototype): app language from Welcome / Account (localStorage dn.appLang) ----
+const __D = {"Quick test": ["Quick test", "Быстрый тест"], "Mistakes": ["შეცდომები", "Ошибки"], "Back": ["Back", "Назад"], "Close": ["Close", "Закрыть"], "correct": ["correct", "верно"], "wrong": ["არაcorrect", "неверно"], "Passed": ["ჩააბარე", "Сдан"], "Failed": ["ვერ ჩააბარე", "Не сдан"], "Question": ["question", "Вопрос"], "Georgian": ["Georgian", "Грузинский"], "back": ["Welcome back", "возвращением"], "or": ["or", "или"], "ready": ["მზად", "готово"], "questions": ["question", "вопросов"], "min": ["წთ", "мин"], "Test result": ["ტესტის შედეგი", "Результат теста"], "Result": ["შედეგი", "Результат"], "Nice drive!": ["ყოჩაღ!", "Отлично!"], "Not this time": ["ამჯერად ვერა", "В этот раз нет"], "Streak reset to 0": ["სერია გorულდა", "Серия обнулена"], "Mistakes to review": ["გადასახედი შეცდომები", "Ошибки для разбора"], "tap to see why": ["შეეხე ახსნისთვის", "нажмите, чтобы узнать почему"], "Take another test": ["კიდევ ერთი ტესტი", "Пройти ещё тест"], "Back to Quick test": ["სწრაფ ტესტზე დაბრუნება", "Назад к быстрому тесту"], "left": ["left", "осталось"], "of": ["/", "из"], "mistakes": ["mistake", "ошибок"], "mistakes,": ["mistake,", "ошибок,"], "You:": ["შენ:", "Вы:"], "· Correct:": ["· correct:", "· Верно:"], "You reach a crossroads of two equal roads with no signs or traffic lights. Who must give way?": ["გზაჯვარედინთor მიდიხარ, სადაც თorაბარი მნიშვნელობის ორი გზა იკვეთება, Signsსა და შუქნიშნის გარეშე. ვინ უნდა დაუთმოს გზა?", "Вы подъезжаете к перекрёстку равнозначных дорог без знаков и светофора. Кто должен уступить дорогу?"], "What does this sign require you to do?": ["რას გავალდებულებს ეს sign?", "Что требует этот знак?"], "current": ["Current", "текущий"], "What is the speed limit in a built-up area unless signs say otherwise?": ["რა არის სიჩქარის ზღვარი დასახლებულ პუნქტში, თუ sign სხვას არ მიუთითებს?", "Какое ограничение скорости в населённом пункте, если знаки не указывают иное?"], "Who has priority at a pedestrian crossing without traffic lights?": ["ვის აქვს უპირატესობა შუქნიშნის გარეშე ქვეითთა გადასასვლელზე?", "У кого приоритет на нерегулируемом пешеходном переходе?"], "When must you switch on dipped headlights during the day?": ["როდის უნდა ჩართო დღისით ახლო გorათება?", "Когда днём нужно включать ближний свет?"], "Where is overtaking prohibited?": ["სად იკრძალება გასწრება?", "Где запрещён обгон?"]};
+const __R = [["^Only\\ DriveNet\\ and\\ the\\ services\\ that\\ run\\ the\\ app\\ for\\ us:\\ (?<hosting>.+?),\\ (?<sms>.+?),\\ Bank\\ of\\ Georgia\\.\\ We\\ never\\ sell\\ your\\ data\\.$", "only DriveNet and services that keep the app running: {hosting}, {sms}, Bank of Georgia. We never sell your data.", "Только DriveNet и сервисы, которые обеспечивают работу приложения: {hosting}, {sms}, Bank of Georgia. Мы никогда не продаём ваши данные.", 0], ["^That\\ was\\ your\\ (?<n>\\d+)(?:nd|th|rd|st)\\ mistake\\.\\ The\\ exam\\ allows\\ (?<max>\\d[\\d.,:]*),\\ so\\ this\\ attempt\\ ends\\ here\\ and\\ counts\\ as\\ failed\\.$", "This is your #{n} mistakes. The exam allows {max}, so the attempt ends here and counts as failed.", "Это ваша {n}-я ошибка. На экзамене допускается {max}, поэтому попытка завершается и не засчитывается.", 0], ["^This\\ clears\\ your\\ (?<count>\\d[\\d.,:]*)\\ answers:\\ (?<category>.+?)\\.\\ Your\\ Mistakes\\ list\\ empties\\ and\\ In\\ order\\ starts\\ again\\ from\\ \\#1\\.$", "This deletes your {count} Answer: {category}. The mistakes list will be cleared, and “In order” starts again from #1‑.", "Будут удалены ваши ответы ({count}): {category}. Список ошибок очистится, а «По порядку» начнётся снова с №1.", 0], ["^Pass\\ (?<count>\\d[\\d.,:]*)\\ more\\ in\\ a\\ row\\ to\\ be\\ exam\\-ready\\.\\ One\\ failed\\ test\\ resets\\ the\\ streak\\.$", "To be exam-ready, pass another {count} tests passed. One failed test resets the streak.", "Сдайте ещё {count} подряд, чтобы быть готовыми к экзамену. Один несданный тест обнуляет серию.", 0], ["^\\.\\ The\\ exam\\ allows\\ (?<max>\\d[\\d.,:]*),\\ so\\ this\\ attempt\\ ends\\ here\\ and\\ counts\\ as\\ failed\\.$", ". The exam allows {max}, so the attempt ends here and counts as failed.", ". На экзамене допускается {max}, поэтому попытка завершается и не засчитывается.", 0], ["^You\\ have\\ answered\\ (?<done>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)\\.\\ This\\ attempt\\ will\\ not\\ be\\ saved\\ or\\ counted\\.$", "უპასუხე {done} questionს {total}-from. ეს მცდელობა არ შეინახება და არ ჩაითვლება.", "Вы ответили на {done} из {total}. Эта попытка не сохранится и не будет засчитана.", 0], ["^(?<lesson>.+?)\\ is\\ up\\ next\\.\\ Ten\\ minutes\\ now\\ keeps\\ you\\ on\\ track\\.$", "Up next: {lesson}. Ten minutes now — and you won't lose your rhythm.", "Дальше: {lesson}. Десять минут сейчас — и вы в графике.", 0], ["^Exam\\ readiness\\ (?<pct>\\d[\\d.,:]*)\\ percent,\\ up\\ (?<delta>\\d[\\d.,:]*)\\ points\\ this\\ week$", "for the exam მზადყოფნა {pct} პროცენტი, ამ Sunრაში +{delta} ქულა", "Готовность к экзамену {pct}%, за неделю +{delta}", 0], ["^All\\ learned\\ ·\\ (?<q>\\d[\\d.,:]*)\\ questions\\ to\\ keep\\ it\\ fresh$", "All ნასწავლია · {q} question გაTueეორებლად", "Всё изучено · вопросов для повторения: {q}", 0], ["^Ready\\ at\\ (?<pct>\\d[\\d.,:]*)%\\ and\\ (?<tests>\\d[\\d.,:]*)\\ tests\\ passed\\ in\\ a\\ row\\.$", "მზად იქნები, როცა მზადყოფნა {pct}%-ს მიაღწევს და {tests} ტესტს ზედიზედ ჩააბარებ.", "Вы готовы при {pct}% и {tests} тестах подряд.", 0], ["^Study\\ tickets\\ and\\ take\\ quick\\ tests\\ in\\ (?<language>.+?)\\.$", "Tickets და სწრაფი Tests იქნება: {language}.", "Билеты и быстрые тесты будут на языке: {language}.", 0], ["^Liked\\ this\\ lesson\\?\\ (?<count>\\d[\\d.,:]*)\\ more\\ are\\ waiting\\.$", "Liked the lesson? Another {count} is waiting.", "Понравился урок? Ещё {count} ждут вас.", 0], ["^(?<count>\\d[\\d.,:]*)\\ to\\ review\\.\\ Their\\ meaning\\ is\\ below\\.$", "{count} to review. Their meanings are below.", "Повторить: {count}. Их значение ниже.", 0], ["^Pick\\ up\\ Module\\ (?<n>\\d[\\d.,:]*)\\ where\\ you\\ left\\ off$", "Continue module {n} from where you stopped", "Продолжите модуль {n} с того места, где остановились", 0], ["^(?<n>\\d+)(?:nd|th|rd|st)\\ mistake\\ on\\ question\\ (?<q>\\d[\\d.,:]*)$", "მე-{n} mistake მე-{q} questionზე", "{n}-я ошибка на вопросе {q}", 0], ["^Question\\ (?<n>\\d[\\d.,:]*),\\ you\\ answered\\ (?<yours>.+?),\\ correct\\ (?<right>.+?)$", "question {n}, Your answer {yours}, correct {right}", "Вопрос {n}, ваш ответ {yours}, верный {right}", 0], ["^(?<count>\\d[\\d.,:]*)\\ signs\\ left\\ to\\ learn\\ ·\\ (?<q>\\d[\\d.,:]*)\\ questions$", "left {count} sign · {q} question", "Осталось изучить: {count} · вопросов: {q}", 0], ["^(?<videos>\\d[\\d.,:]*)\\ videos\\ ·\\ (?<modules>\\d[\\d.,:]*)\\ modules\\ ·\\ in\\ Georgian$", "{videos} Video · {modules} module · in Georgian", "{videos} видео · {modules} модулей · на грузинском", 0], ["^Your\\ progress:\\ (?<done>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)\\ signs\\ learned$", "My progress: learned {done} sign {total}-from", "Ваш прогресс: изучено {done} из {total} знаков", 0], ["^(?:ticket\\ languages|ticket\\ language)$", "Ticket language", "{count, plural, one {язык билетов} few {языка билетов} many {языков билетов} other {языка билетов}}", 0], ["^(?<count>\\d[\\d.,:]*)\\ signs\\ a\\ round\\ ·\\ name\\ the\\ sign$", "per round {count} sign · name the sign", "Знаков за раунд: {count} · назовите знак", 0], ["^Road\\ signs,\\ group\\ (?<n>\\d[\\d.,:]*):\\ (?<name>.+?),\\ (?<count>\\d[\\d.,:]*)\\ signs$", "Road signs, group {n}: {name}, {count} sign", "Дорожные знаки, группа {n}: {name}, знаков: {count}", 0], ["^Exam\\-ready:\\ (?<goal>\\d[\\d.,:]*)\\ passes\\ in\\ a\\ row$", "მზად ხარ for the exam: {goal} ზედიზედ ჩაბარება", "Готовы к экзамену: сдано подряд {goal}", 0], ["^(?<correct>\\d[\\d.,:]*)\\ correct,\\ (?<mistakes>.+?)\\ mistakes,\\ (?<skipped>\\d[\\d.,:]*)\\ skipped$", "{correct} correct, {mistakes} mistake, {skipped} გამოტოვებული", "Верно: {correct}, ошибок: {mistakes}, пропущено: {skipped}", 0], ["^(?:video\\ lessons|video\\ lesson)$", "Video lesson", "{count, plural, one {видеоурок} few {видеоурока} many {видеоуроков} other {видеоурока}}", 0], ["^All\\ (?<count>\\d[\\d.,:]*)\\ signs\\ named\\ correctly\\.$", "All {count} signs named correctly.", "Все знаки названы верно: {count}.", 0], ["^You\\ stopped\\ at\\ Module\\ (?<module>\\d[\\d.,:]*)\\ ·\\ (?<lesson>.+?)$", "გაჩერდი: მოდული {module} · {lesson}", "Вы остановились: модуль {module} · {lesson}", 0], ["^(?<count>\\d+)(?:\\ passes|\\ pass)\\ in\\ a\\ row$", "ზედიზედ {count} ჩაბარება", "{count, plural, one {# сдача} few {# сдачи} many {# сдач} other {# сдачи}} подряд", 0], ["^Continue\\ watching:\\ (?<lesson>.+?),\\ (?<time>\\d[\\d.,:]*)\\ left$", "Continue watching: {lesson}, left {time}", "Продолжить просмотр: {lesson}, осталось {time}", 0], ["^Your\\ place\\ is\\ saved\\ at\\ (?<time>\\d[\\d.,:]*)\\.$", "შენი ადგილი Saved: {time}.", "Ваше место сохранено: {time}.", 0], ["^Read\\ the\\ full\\ meaning\\ of\\ (?<name>.+?)$", "Read in full: {name}", "Прочитать полностью: {name}", 0], ["^Hide\\ the\\ full\\ meaning\\ of\\ (?<name>.+?)$", "Hide full description: {name}", "Скрыть полное описание: {name}", 0], ["^Road\\ signs\\ ·\\ group\\ (?<n>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)$", "Road signs · group {n}/{total}", "Дорожные знаки · группа {n} из {total}", 0], ["^(?<a>\\d+) of (?<b>\\d+) tickets in this session$", "Ticket {a} / {b} ამ სესიაში", "Билет {a} из {b} в этой сессии", 0], ["^(?<count>\\d[\\d.,:]*)\\ tickets\\ in\\ this\\ session$", "ამ სესიაში {count} Ticketა", "Билетов в этой сессии: {count}", 0], ["^(?<count>\\d[\\d.,:]*)\\ more\\ to\\ be\\ exam\\-ready$", "კიდევ {count} — და მზად ხარ for the exam", "Ещё {count} — и вы готовы к экзамену", 0], ["^(?<count>\\d+)(?:\\ questions|\\ question)$", "{count} question", "{count, plural, one {# вопрос} few {# вопроса} many {# вопросов} other {# вопроса}}", 0], ["^(?<done>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)\\ passed\\ in\\ a\\ row$", "ზედიზედ ჩაბარებულია {done} / {total}", "Сдано подряд: {done} из {total}", 0], ["^You stopped at Module (?<n>\\d+) ·$", "გაჩერდი: მოდული {n} ·", "Вы остановились: модуль {n} ·", 0], ["^(?<count>\\d+)(?:\\ mistakes|\\ mistake)$", "{count} mistake", "{count, plural, one {# ошибка} few {# ошибки} many {# ошибок} other {# ошибки}}", 0], ["^(?<n>\\d+)(?:nd|th|rd|st)\\ mistake$", "მე-{n} mistakeა", "{n}-я ошибка", 0], ["^(?<n>\\d+) tickets & signs to fix$", "to fix {n} ticket and sign", "Исправить билетов и знаков: {n}", 0], ["^Now\\ playing\\ ·\\ (?<time>\\d[\\d.,:]*)\\ left$", "Now playing · left {time}", "Сейчас идёт · осталось {time}", 0], ["^(?<n>\\d+) tickets & signs saved$", "Saved {n} ticket and sign", "Сохранено билетов и знаков: {n}", 0], ["^Pay ₾(?<p>\\d+) with a bank card$", "Payment ₾{p} საბorკო Cardთ", "Оплатить ₾{p} банковской картой", 0], ["^(?<count>\\d+)(?:\\ tickets|\\ ticket)$", "{count} Ticket", "{count, plural, one {# билет} few {# билета} many {# билетов} other {# билета}}", 0], ["^(?<count>\\d[\\d.,:]*)\\ more\\ are\\ waiting\\.$", "კიდევ {count} is waiting.", "Ещё {count} ждут вас.", 0], ["^Ready\\ for\\ lesson\\ (?<n>\\d[\\d.,:]*)\\?$", "Ready for test #{n} lesson?", "Готовы к уроку {n}?", 0], ["^(?<count>\\d+)(?:\\ answers|\\ answer)$", "{count} Answer", "{count, plural, one {# ответ} few {# ответа} many {# ответов} other {# ответа}}", 0], ["^All\\ (?<count>\\d[\\d.,:]*)\\ signs\\ learned$", "Learned all {count} sign", "Изучены все знаки: {count}", 0], ["^(?<count>\\d+)(?:\\ videos|\\ video)$", "{count} Video", "{count} видео", 0], ["^(?<count>\\d+)(?:\\ topics|\\ topic)$", "{count} topic", "{count, plural, one {# тема} few {# темы} many {# тем} other {# темы}}", 0], ["^Exam\\-style\\ ·\\ (?<count>\\d[\\d.,:]*)\\ Qs$", "Exam format · {count} question", "Как на экзамене · {count} вопр.", 0], ["^(?<count>\\d+)(?:\\ signs|\\ sign)$", "{count} sign", "{count, plural, one {# знак} few {# знака} many {# знаков} other {# знака}}", 0], ["^(?:tickets|ticket)$", "Ticket", "{count, plural, one {билет} few {билета} many {билетов} other {билета}}", 0], ["^pass\\ (?<goal>\\d[\\d.,:]*)\\ in\\ a\\ row$", "ჩააბარე {goal} ტესტი ზედიზედ", "сдайте {goal} подряд", 0], ["^(?<delta>\\d[\\d.,:]*)\\ pts\\ this\\ week$", "{delta} ქულა ამ Sunრაში", "{delta} за неделю", 0], ["^(?<count>\\d[\\d.,:]*)\\ questions\\ on\\ (?<day>.+?)$", "{day}: {count} question", "{day}: вопросов — {count}", 0], ["^(?<count>\\d[\\d.,:]*)\\ signs\\ to\\ fix$", "{count} signs to fix", "Исправить знаков: {count}", 0], ["^Question\\ (?<n>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)$", "question {n}/{total}", "Вопрос {n} из {total}", 0], ["^(?<count>\\d[\\d.,:]*)\\ signs\\ to\\ fix$", "{count} signs to fix", "Исправить знаков: {count}", 0], ["^(?<count>\\d[\\d.,:]*)\\ sign\\ mistakes$", "in signs {count} mistake", "Ошибок в знаках: {count}", 0], ["^(?<score>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)\\ correct$", "{score} correct {total}-from", "{score} верных из {total}", 0], ["^Road\\ sign\\ (?<code>.+?),\\ (?<name>.+?)$", "Road sign {code}, {name}", "Дорожный знак {code}, {name}", 0], ["^(?<n>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)\\ correct$", "{n} correct {total}-from", "Верно {n} из {total}", 0], ["^Streak\\ (?<n>\\d[\\d.,:]*)\\ of\\ (?<goal>\\d[\\d.,:]*)$", "სერია {n}/{goal}", "Серия {n} из {goal}", 0], ["^(?<day>Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?<n>\\d+) questions$", "{day}: {n} question", "{day}: вопросов — {n}", 0], ["^(?<mistakes>.+?)\\ ·\\ limit\\ (?<max>\\d[\\d.,:]*)$", "{mistakes} · ლიმიტი {max}", "{mistakes} · лимит {max}", 0], ["^Question (?<n>\\d+), (?<s>.+)$", "question {n}, {s}", "Вопрос {n}, {s}", 0], ["^Ticket\\ (?<n>\\d[\\d.,:]*),\\ (?<result>.+?)$", "Ticket {n}, {result}", "Билет {n}, {result}", 0], ["^Failed\\ ·\\ (?<mistakes>.+?)$", "ვერ ჩააბარე · {mistakes}", "Не сдан · {mistakes}", 0], ["^Time left (?<t>[\\d:]+)$", "Time left {t}", "Осталось времени {t}", 0], ["^Question\\ (?<n>\\d[\\d.,:]*)$", "question {n}", "Вопрос {n}", 0], ["^(?<count>\\d[\\d.,:]*)\\ mistakes$", "{count} mistake", "Ошибок: {count}", 0], ["^Correct:\\ (?<answer>.+?)$", "correct: {answer}", "Верно: {answer}", 0], ["^(?<lesson>.+?)\\ ·\\ (?<min>\\d[\\d.,:]*)\\ min$", "{lesson} · {min} წთ", "{lesson} · {min} мин", 0], ["^Ticket\\ (?<n>\\d[\\d.,:]*)$", "Ticket {n}", "Билет {n}", 0], ["^(?<count>\\d[\\d.,:]*)×\\ wrong$", "{count}-ჯერ შეცდომით", "Ошибок: {count}", 0], ["^(?<l>Videos|Modules|Tickets covered): (?<n>\\d+) of (?<t>\\d+)$", "{l}: {n}/{t}", "{l}: {n} из {t}", 0], ["^(?<done>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)$", "{done} / {total}", "{done} из {total}", 0], ["^(?<time>\\d[\\d.,:]*)\\ left$", "left {time}", "Осталось {time}", 0], ["^You:\\ (?<answer>.+?)$", "შენ: {answer}", "Вы: {answer}", 0], ["^(?<name>.+?)\\ \\((?<code>.+?)\\)$", "{name} ({code})", "{name} ({code})", 0], ["^(?<n>\\d[\\d.,:]*)\\ of\\ (?<total>\\d[\\d.,:]*)$", "{n}/{total}", "{n} из {total}", 0], ["^(?<n>\\d[\\d.,:]*)\\ min$", "{n} წთ", "{n} мин", 0], ["^(?<topics>.+?)\\ ·\\ (?<tickets>\\d[\\d.,:]*)$", "{topics} · {tickets}", "{topics} · {tickets}", 0], ["^of (?<n>\\d+)$", "/ {n}", "из {n}", 0], ["^(?<t>\\d+:\\d+) · (?<name>.+)$", "{t} · {name}", "{t} · {name}", 0], ["^(?<a>\\d+ videos?) · (?<b>\\d+ tickets?)$", "{a} · {b}", "{a} · {b}", 0], ["^(?<a>\\d+ topics?) · (?<b>\\d+ tickets?)$", "{a} · {b}", "{a} · {b}", 0], ["^\\#(?<n>\\d[\\d.,:]*)$", "#{n}", "№{n}", 0], ["^(?<code>\\d[\\d.–]*) (?<name>.+)$", "{code} {name}", "{code} {name}", 1], ["^(?<name>.+) \\((?<code>\\d[\\d.–]*)\\)$", "{name} ({code})", "{name} ({code})", 1]];
+const __P = {"k0": "Close", "k1": "Result", "k2": "{{okN}} of 30 correct", "k3": "Back to Quick test"};
+const __AL = () => { try { if (typeof window !== 'undefined' && window.__DN_LANG) return window.__DN_LANG; const v = localStorage.getItem('dn.appLang'); return v === 'KA' || v === 'RU' ? v : 'EN'; } catch (e) { return 'EN'; } };
+const __RF = (n) => { n = Math.abs(parseInt(n, 10)) || 0; if (n % 10 === 1 && n % 100 !== 11) return 'one'; if (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14)) return 'few'; return 'many'; };
+const __F = (t, g, L) => {
+  let out = '', i = 0;
+  while (i < t.length) {
+    if (t[i] !== '{') { out += t[i++]; continue; }
+    let d = 0, j = i;
+    for (;; j++) { if (t[j] === '{') d++; else if (t[j] === '}') { d--; if (!d) break; } }
+    const body = t.slice(i + 1, j), m = body.match(/^(\w+)\s*,\s*(plural|selectordinal)\s*,([\s\S]*)$/);
+    if (m) {
+      const n = g[m[1]] || '0', forms = {};
+      m[3].replace(/(\w+)\s*\{([^{}]*)\}/g, (_, k, v) => { forms[k] = v; return ''; });
+      const f = L === 'RU' ? __RF(n) : String(n) === '1' ? 'one' : 'other';
+      out += (forms[f] !== undefined ? forms[f] : forms.other || '').split('#').join(n);
+    } else {
+      let v = g[body]; if (v === undefined || v === null) v = '';
+      if (!/^[\d\s.,:\/%+–-]*$/.test(v)) v = __T(v);
+      out += v;
+    }
+    i = j + 1;
+  }
+  return out;
+};
+let __RC = null;
+const __T = (s) => {
+  if (typeof s !== 'string') return s;
+  const L = __AL(); if (L === 'EN') return s;
+  const core = s.trim(); if (!core || !/[A-Za-z]/.test(core)) return s;
+  const k = L === 'KA' ? 0 : 1, d = __D[core];
+  if (d) return s.replace(core, d[k]);
+  if (!__RC) __RC = __R.map((r) => [new RegExp(r[0]), r[1], r[2], r[3]]);
+  for (const r of __RC) {
+    const m = core.match(r[0]); if (!m) continue;
+    const g = m.groups || {};
+    if (r[3] && !__D[(g.name || '').trim()]) continue;
+    return s.replace(core, __F(r[1 + k], g, L));
+  }
+  return s;
+};
+const __TR = (v, depth) => {
+  if (typeof v === 'string') return __T(v);
+  if (depth > 6 || !v || typeof v !== 'object') return v;
+  if (Array.isArray(v)) return v.map((x) => __TR(x, depth + 1));
+  const o = {}; for (const key in v) o[key] = typeof v[key] === 'function' ? v[key] : __TR(v[key], depth + 1); return o;
+};
+const __TX = (v) => {
+  const get = (p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), v);
+  const o = {};
+  for (const key in __P) {
+    const t = __P[key];
+    o[key] = t.indexOf('{{') < 0 ? __T(t) : __T(t.replace(/\{\{\s*([\w.$]+)\s*\}\}/g, (_, p) => { const x = get(p); return x == null ? '' : String(x); }));
+  }
+  return o;
+};
+// ---- end i18n runtime ----
+
+class Component extends DCLogic {
+  renderVals() {
+    const MAX = 5;
+    const passed = (this.props.result ?? 'passed') !== 'failed';
+    const POOL = [
+      { q: 'What does this sign require you to do?', yours: 'C', right: 'B' },
+      { q: 'You reach a crossroads of two equal roads with no signs or traffic lights. Who must give way?', yours: 'A', right: 'B' },
+      { q: 'What is the speed limit in a built-up area unless signs say otherwise?', yours: 'D', right: 'A' },
+      { q: 'Who has priority at a pedestrian crossing without traffic lights?', yours: 'B', right: 'C' },
+      { q: 'When must you switch on dipped headlights during the day?', yours: 'A', right: 'D' },
+      { q: 'Where is overtaking prohibited?', yours: 'C', right: 'B' }
+    ];
+    // A failed test stops at the 6th mistake: here on question 22, so 8 questions were never shown.
+    const wrongNums = passed ? [7, 18] : [3, 7, 11, 14, 18, 22];
+    const badN = wrongNums.length;
+    const reached = passed ? 30 : wrongNums[wrongNums.length - 1];
+    const okN = reached - badN;
+    const streak = passed ? 3 : 0;
+    const mistakes = wrongNums.map((n, i) => {
+      const p = POOL[i % POOL.length];
+      return { num: '#' + n, q: p.q, yours: p.yours, right: p.right, aria: 'Question ' + n + ', you answered ' + p.yours + ', correct ' + p.right };
+    });
+    return {
+      time: passed ? '18:42' : '14:05',
+      sub: passed ? badN + ' mistakes · limit ' + MAX : '6th mistake on question ' + reached,
+      okN: String(okN), badN: String(badN), maxMist: String(MAX),
+      heroBg: '#0E1C91',
+      ringFg: passed ? '#3DD598' : '#FF6B78',
+      ringDash: (okN / 30 * 100).toFixed(1) + ' 100',
+      chipBg: passed ? '#3DD598' : '#FF6B78', chipFg: '#0A0E2E',
+      chipIcon: passed ? 'M20 6 9 17l-5-5' : 'M18 6 6 18M6 6l12 12',
+      chipLabel: passed ? 'Passed' : 'Failed',
+      title: passed ? 'Nice drive!' : 'Not this time',
+      streakLabel: passed ? 'Streak ' + streak + ' of 5' : 'Streak reset to 0',
+      streakHint: passed ? (5 - streak) + ' more to be exam-ready' : 'pass 5 in a row',
+      pips: [1, 2, 3, 4, 5].map((n) => ({ bg: n <= streak ? '#FFB200' : 'rgba(255,255,255,0.18)' })),
+      mistakes,
+      againLabel: 'Take another test'
+    };
+  }
+}
+
+// ---- i18n wiring: translate every string renderVals() returns, give the template its pieces, re-render on language change ----
+(function (P) {
+  const rv = P.renderVals, dm = P.componentDidMount, wu = P.componentWillUnmount;
+  P.renderVals = function () { const raw = rv.call(this) || {}; const v = __TR(raw, 0) || {}; v.tx = __TX(raw); const l = __AL(); v.L = { en: l === 'EN', ka: l === 'KA', ru: l === 'RU' }; try { document.documentElement.setAttribute('data-dn-lang', l); } catch (e) {} return v; };
+  P.componentDidMount = function () { this.__al = () => this.forceUpdate(); window.addEventListener('dn:appLang', this.__al); window.addEventListener('storage', this.__al); if (dm) return dm.apply(this, arguments); };
+  P.componentWillUnmount = function () { window.removeEventListener('dn:appLang', this.__al); window.removeEventListener('storage', this.__al); if (wu) return wu.apply(this, arguments); };
+})(Component.prototype);
+</script>
+</body>
+</html>
