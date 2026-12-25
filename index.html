@@ -19,10 +19,15 @@
       }
     }catch(e){return}
     var link=document.getElementById('favicon'),last=0;
-    setInterval(function(){
+    function tick(){
       var n=Math.floor(Date.now()%8000/8000*N);
       if(n!==last){last=n;link.href=frames[n]}
-    },125);
+    }
+    /* the timer runs in a worker so the ring keeps turning while the tab is in the background */
+    try{
+      var w=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},125)'],{type:'text/javascript'})));
+      w.onmessage=tick;
+    }catch(e){setInterval(tick,125)}
   };
   img.src='favicon.png';
 })();
